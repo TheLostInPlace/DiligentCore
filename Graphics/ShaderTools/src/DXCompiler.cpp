@@ -1537,7 +1537,7 @@ void DXCompilerImpl::PatchResourceDeclaration(const TResourceBindingMap& Resourc
             ResType = RES_TYPE_UAV;
         else if (std::strncmp(&DXIL[pos], RWFmtBufferPart.c_str(), RWFmtBufferPart.length()) == 0)
             ResType = RES_TYPE_UAV;
-        else if ((NameParts & ~ALIGNMENT_LEGACY_PART) == 0)
+        else if ((NameParts & ~(ALIGNMENT_LEGACY_PART | STRING_PART)) == 0)
         {
             // !{i32 0, %Constants* undef,  or  !{i32 0, %dx.alignment.legacy.Constants* undef,
             //           ^                                                    ^

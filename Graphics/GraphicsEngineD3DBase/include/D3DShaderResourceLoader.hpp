@@ -188,6 +188,8 @@ void LoadD3DShaderResources(TShaderReflection*  pShaderReflection,
 
         std::string Name;
         const int   ArrayIndex = Parsing::GetArrayIndex(BindingDesc.Name, Name);
+        if (ArrayIndex == Parsing::InvalidArrayIndex)
+            Name = BindingDesc.Name;
 
         if (BindingDesc.BindPoint == UINT32_MAX)
         {
