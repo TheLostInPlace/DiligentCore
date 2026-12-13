@@ -1554,10 +1554,13 @@ void DXCompilerImpl::PatchResourceDeclaration(const TResourceBindingMap& Resourc
                 const size_t NameLen = strlen(Name);
                 if (std::strncmp(&DXIL[pos], Name, NameLen) == 0)
                 {
-                    const char c = DXIL[pos + NameLen];
+                    char c = DXIL[pos + NameLen];
 
                     if (IsWordSymbol(c))
                         continue; // name is partially equal, continue searching
+
+                    if (c == '"')
+                        c = DXIL[pos + NameLen + 1]; // quoted type name, the pointer or array bracket follows the quote
 
                     VERIFY_EXPR((c == '*' && ResInfo.first->second.ArraySize == 1) || (c == ']' && ResInfo.first->second.ArraySize >= 1));
 
