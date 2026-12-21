@@ -86,6 +86,7 @@ void CommandContext::Reset(CommandListManager& CmdListManager)
     m_pCurComputeRootSignature  = nullptr;
     m_PendingResourceBarriers.clear();
     m_BoundDescriptorHeaps = ShaderDescriptorHeaps{};
+    InvalidateRootViews();
 
     m_DynamicGPUDescriptorAllocators = nullptr;
 

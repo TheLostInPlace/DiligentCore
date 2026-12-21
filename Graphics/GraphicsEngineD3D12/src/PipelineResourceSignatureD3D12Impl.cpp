@@ -574,11 +574,17 @@ void PipelineResourceSignatureD3D12Impl::CommitRootViews(const CommitCacheResour
         switch (Res.Type)
         {
             case SHADER_RESOURCE_TYPE_CONSTANT_BUFFER:
-                if (CommitAttribs.IsCompute)
-                    pd3d12CmdList->SetComputeRootConstantBufferView(BaseRootIndex + RootInd, BufferGPUAddress);
+            {
+                // The command context skips the view when the same address is already bound at this index
+                const bool IsSet = CommitAttribs.IsCompute ?
+                    CommitAttribs.CmdCtx.AsComputeContext().SetComputeRootConstantBufferView(BaseRootIndex + RootInd, BufferGPUAddress) :
+                    CommitAttribs.CmdCtx.AsGraphicsContext().SetGraphicsRootConstantBufferView(BaseRootIndex + RootInd, BufferGPUAddress);
+                if (IsSet)
+                    ++CommitAttribs.CommandCounters.SetRootConstantBufferView;
                 else
-                    pd3d12CmdList->SetGraphicsRootConstantBufferView(BaseRootIndex + RootInd, BufferGPUAddress);
-                break;
+                    ++CommitAttribs.CommandCounters.SkipRootConstantBufferView;
+            }
+            break;
 
             case SHADER_RESOURCE_TYPE_BUFFER_SRV:
                 if (CommitAttribs.IsCompute)

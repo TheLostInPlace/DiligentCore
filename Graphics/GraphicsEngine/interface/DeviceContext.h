@@ -2564,6 +2564,12 @@ struct DeviceContextCommandCounters
 
     /// The total number of BindSparseResourceMemory calls.
     Uint32 BindSparseResourceMemory DEFAULT_INITIALIZER(0);
+
+    /// The total number of root constant buffer views set on the command list (Direct3D12 only).
+    Uint32 SetRootConstantBufferView DEFAULT_INITIALIZER(0);
+
+    /// The total number of root constant buffer views skipped because the same address was already bound (Direct3D12 only).
+    Uint32 SkipRootConstantBufferView DEFAULT_INITIALIZER(0);
 };
 typedef struct DeviceContextCommandCounters DeviceContextCommandCounters;
 

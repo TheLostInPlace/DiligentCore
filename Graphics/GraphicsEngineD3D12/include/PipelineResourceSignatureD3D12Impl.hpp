@@ -161,6 +161,7 @@ public:
         CommandContext&                 CmdCtx;
         const DeviceContextD3D12Impl*   pDeviceCtx;
         const bool                      IsCompute;
+        DeviceContextCommandCounters&   CommandCounters;
         const ShaderResourceCacheD3D12* pResourceCache = nullptr;
         Uint32                          BaseRootIndex  = ~0u;
     };

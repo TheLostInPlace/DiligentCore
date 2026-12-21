@@ -374,7 +374,7 @@ void DeviceContextD3D12Impl::CommitRootTablesAndViews(RootTableInfo&  RootInfo,
                                                       Uint32          CommitSRBMask,
                                                       CommandContext& CmdCtx,
                                                       bool            DynamicBuffersIntact,
-                                                      bool            InlineConstantsIntact) const
+                                                      bool            InlineConstantsIntact)
 {
     const RootSignatureD3D12& RootSig = m_pPipelineState->GetRootSignature();
 
@@ -384,6 +384,7 @@ void DeviceContextD3D12Impl::CommitRootTablesAndViews(RootTableInfo&  RootInfo,
             CmdCtx,
             this,
             IsCompute,
+            m_Stats.CommandCounters,
         };
 
     VERIFY(CommitSRBMask != 0, "This method should not be called when there is nothing to commit");
@@ -1194,6 +1195,10 @@ void DeviceContextD3D12Impl::InvalidateState()
     m_State             = {};
     m_GraphicsResources = {};
     m_ComputeResources  = {};
+
+    // Native commands may have set root views behind the context
+    if (m_CurrCmdCtx)
+        m_CurrCmdCtx->InvalidateRootViews();
 }
 
 void DeviceContextD3D12Impl::SetIndexBuffer(IBuffer* pIndexBuffer, Uint64 ByteOffset, RESOURCE_STATE_TRANSITION_MODE StateTransitionMode)

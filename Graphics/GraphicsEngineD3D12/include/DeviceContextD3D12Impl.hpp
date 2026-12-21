@@ -430,7 +430,7 @@ private:
                                                 Uint32          CommitSRBMask,
                                                 CommandContext& CmdCtx,
                                                 bool            DynamicBuffersIntact  = false,
-                                                bool            InlineConstantsIntact = false) const;
+                                                bool            InlineConstantsIntact = false);
 
 #ifdef DILIGENT_DEVELOPMENT
     void DvpValidateCommittedShaderResources(RootTableInfo& RootInfo) const;
